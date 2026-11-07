@@ -24,7 +24,43 @@ Click `Create Asset` and you will be returned to your blank blender scene, ready
 ## Simple Level
 The halo engine requires all levels to follow "sealed world" BSP rules. Think of a cardboard shipping box - when you receive it, it is sealed. You cut the tape along the edges and open the box. When we want to send our box into halo, we must seal the box and leave no open edges.
 
-Starting from an empty blender scene, use `add > mesh > cube`. This cube will be our sealed world, so we want to create our inside of it. The cube is created with its face normals facing inside, so that you can look at it, but we will need to invert them so that when we are inside the cube we are looking at its interior. We can observe face normals by accessing the Blender `Viewport Overlays` dropdown and ticking `Face Orientation`. Nothing will change immediately after ticking that just yet.
+Starting from an empty blender scene, use `add > mesh > cube`. This cube will be our sealed world, so we want to create our world inside of it. The cube is created with its face normals facing out, so that you can look at it from the outside, but we will need to invert them so that when we are inside the cube we are looking at its interior. We can observe face normals by accessing the Blender `Viewport Overlays` dropdown and ticking `Face Orientation`. Nothing will change immediately after ticking that just yet.
 
-Enter edit mode (`tab`) on your cube mesh, press `a` to select all faces, `alt-n` to open the normals menu, and select `Flip`. When observing our cube from the outside, all faces will be painted red by the `Face Orientation` overlay. Move your camera inside the cube, and you will find the default grey, as our cube is now a sealed world with an interior.
+Enter edit mode (`tab`) on your cube mesh, press `a` to select all faces, `alt-n` to open the Normals menu, and select `Flip`. When observing our cube from the outside, all faces will be painted red by the `Face Orientation` overlay. Exit edit mode (`tab`) and move your camera inside the cube, to find the default grey, as our cube is now a sealed world with an interior.
 <img alt="cube_flip" src="https://github.com/user-attachments/assets/3accddd6-24d1-48c4-a30c-b41bedcf30d3" />
+
+To know how big our world is, lets add a scale model with `add > mesh > Halo Scale Model`.
+If you would like to adjust the size or position of your level based on how big the spartan is, enter edit mode on your cube to perform any transforms. Here I have left the scale at default but moved the cube up on Z so that our world origin of 0,0,0 that the spartan scale model was spawned at is the floor level. Exit edit mode to commit your changes to the object.
+> Note: All structure changes must be made at this edit geometry level, and not as an object transform, so if out of habit you have not made your changes following the instructions to do them in edit mode, you can apply them. In Object Mode, select your cube, press `ctrl-a` to open the Apply menu, and select `All Transforms` to commit the transforms to the geometry level.
+<img alt="scale_model" src="https://github.com/user-attachments/assets/b2f7c58a-a38f-40d9-977b-67e7018075eb" />
+
+Now we'll set up our cube as the structure geometry of our scenario. From Object Mode, select your cube and open the Foundry side panel, then the Object tab. Set the object type to `Structure` then under BSP click the dropdown and click `New BSP`, then name it `bsp01` and click ok. Your cube is now a structure of a BSP. The `default` BSP is where objects in your scene will exist unless you assign them intentionally to your `bsp01`, and will not be exported to the game otherwise.
+
+<img alt="foundry_structure" src="https://github.com/user-attachments/assets/b2b7efa8-2f3c-422c-8d09-b79f514bcc2f" />
+
+> It is possible for a Scenario to have multiple BSP. Each BSP can have multiple structures, but each BSP must be a sealed world. For campaigns, multiple BSP are connected together with seams. These are topics for an advanced guide and only provide context for the curious here.
+
+We have now met the minimum requirements for a simple level and can prepare to export it into Halo 3. Click the dropdown for `Export` in the Foundry toolbar to change some settings. Untick `All BSP` and select `bsp01` from the "Specific BSP" dropdown.
+
+<img alt="export_settings" src="https://github.com/user-attachments/assets/89899604-83f2-4e3c-b5a3-21d74fc2c725" />
+
+Now, click `Export` and observe the log the Foundry opens for information. You should quickly see it end in a nice green "Export Completed", which means you now have a freshly created `tutorial.scenario` tag created and ready for you to open in Sapien.
+
+<img alt="export_log" src="https://github.com/user-attachments/assets/485a7b81-e834-41f1-9b06-910f3a782544" />
+
+Click `Sapien` in the Foundry toolbar, and it will open Sapien and load your new tutorial.scenario automatically. After a brief green loading screen the game window will soon reveal your cube. As we have not applied any materials to the cube it will default to the "Davinci" invalid texture. Go ahead and click the game window, then press `Tab` to spawn a spartan at the world origin and you'll be able to run around the cube! Press `Tab` again to regain control of your mouse
+
+<img alt="sapien_init" src="https://github.com/user-attachments/assets/e1bc6c33-74ae-46da-9742-14e54a74e011" />
+
+> You'll notice the scale model spartan we added in Blender is not present in game, because we never added it to the bsp. The black spartan in the image above is my player. As a reference object, you'll want to keep it like that and do the same for any future references you need to import into your scene.
+
+## Basic Materials
+
+Our level is quite ugly. The next goal will be to set up a pretty sky to look at, and a pretty floor to walk on by assigning materials to our cube.
+
+Go back to Blender, select the cube, then the Blender object materials tab, and click new to assign a blank material to our cube. Enter edit mode `tab`, than `a` to select all. With face selection, `3`, `shift-click` the floor face, resulting in a selection of all faces except the floor. In the materials tab click the `+` to add a new material slot, then click the materials dropdown as opposed to creating a new material. Select `+sky` from the dropdown, then click `assign` to set all of the selected face as sky material.
+
+<img alt="material_sky" src="https://github.com/user-attachments/assets/1e7e8024-fd25-4175-84bb-eab44592a4c2" />
+
+> In Blender these faces will be invisible, but the game will draw our skybox through these faces. Many invisible walls you might have run into in halo levels may have been equivalent to these `+sky` faces - this is how our sealed world sees out into the vast expanses despite being closed.
+
