@@ -8,8 +8,9 @@ Use a modern community tools workflow to create a custom map for Halo 3 MCC
 * [Baboon](https://github.com/Zoephie/Baboon) Tool to create and manage Halo MCC game engine tags
 * [Halo 3 Lightmapper](https://github.com/Zoephie/H3LM) Tool to bake lighting for Halo 3 and Halo 3 ODST maps
 ## Configure Foundry
-> TODO...
-> Wants: set project, setup scale to match sapien units, set scale model to spartan 2, camera clipping
+> TODO
+
+set project, setup scale to match sapien units, set scale model to spartan 2, camera clipping
 ## Create a Foundry Scenario
 Close and restart Blender if you have not yet done so after installing Foundry. We will be starting from an empty blender scene and going through the steps required to create a simple level, introducing the processes and rules to work through the basics.
 From the Foundry tool bar in the top right of your Blender viewport, click `New Asset`.
@@ -94,12 +95,16 @@ Save the scenario tag and hop back in to Sapien where our level is now looking l
 ## Instance Geometry
 
 > TODO
-> Explain each instance geo is its own sealed world
-> Add blender monkey mesh as instance geo and go through fixing its open edges
-> Have the reader add a weapon to the scene and shoot the monkey while it has open edges, and then again after fixing it
-> Demonstrate instance/linked objects vs unique duplicates
-> Demonstrate mirror instance collections
+* Explain each instance geo is its own sealed world
+* Add blender monkey mesh as instance geo and go through fixing its open edges
+* Have the reader add a weapon to the scene and shoot the monkey while it has open edges, and then again after fixing it
+* Demonstrate instance/linked objects vs unique duplicates
+* Demonstrate mirror instance collections
 
 ## Lighting
+
+> TODO
+
+## Seams
 
 > TODO
