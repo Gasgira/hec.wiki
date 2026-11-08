@@ -48,7 +48,9 @@ Now, click `Export` and observe the log the Foundry opens for information. You s
 
 <img alt="export_log" src="https://github.com/user-attachments/assets/485a7b81-e834-41f1-9b06-910f3a782544" />
 
-Click `Sapien` in the Foundry toolbar, and it will open Sapien and load your new tutorial.scenario automatically. After a brief green loading screen the game window will soon reveal your cube. As we have not applied any materials to the cube it will default to the "Davinci" invalid texture. Go ahead and click the game window, then press `Tab` to spawn a spartan at the world origin and you'll be able to run around the cube! Press `Tab` again to regain control of your mouse
+Click `Sapien` in the Foundry toolbar, and it will open Sapien and load your new tutorial.scenario automatically. After a brief green loading screen the game window will soon reveal your cube. As we have not applied any materials to the cube it will default to the "Davinci" invalid texture. Go ahead and click the game window, then press `Tab` to spawn a spartan at the world origin and you'll be able to run around the cube! Press `Tab` again to regain control of your mouse.
+
+To navigate the scene in Sapien, hold the middle mouse button on the game window - you can then use the mouse to aim the camera and WASD to move. Press shift to cycle camera speed (camera speed is listed in the bottom right of the game window).
 
 <img alt="sapien_init" src="https://github.com/user-attachments/assets/e1bc6c33-74ae-46da-9742-14e54a74e011" />
 
@@ -64,3 +66,40 @@ Go back to Blender, select the cube, then the Blender object materials tab, and 
 
 > In Blender these faces will be invisible, but the game will draw our skybox through these faces. Many invisible walls you might have run into in halo levels may have been equivalent to these `+sky` faces - this is how our sealed world sees out into the vast expanses despite being closed.
 
+Next we will apply an existing halo terrain shader to our ground face. With the cube selected open the Foundry side panel, then the Foundry `Materials` tab. Select your blank material which is assigned to the ground face (as opposed to the `+sky` material), under "Halo Shader Path", browse to `levels\multi\riverworld\shaders\riverworld_ground.shader_terrain`. This is a relative url to your tags folder, and is the ground material used for Valhalla.
+
+Our material for the ground face is now associated with the Valhalla material, but it would be nice to see what that looks like in Blender, so you can click `Build Preview from Tag` in that same Foundry window. If you switch the Blender viewport shading mode to `Material Preview` you'll now be able to see what that material looks like on the ground face.
+
+Go ahead and click `Export` again, and then tab back over to Sapien to see our updated materials
+
+<img alt="material_ground" src="https://github.com/user-attachments/assets/3ffc471d-e422-4017-9bf4-4a2a7d171db4" />
+
+<img alt="sapien_materials" src="https://github.com/user-attachments/assets/68602487-5c79-4f9c-8251-91513543c25c" />
+
+Now we can see the sky, but it is still just an ugly flat blue. To add a classic Halo 3 skybox, we'll use Baboon.
+Open Baboon and tell it where your H3EK directory is if it presents you with the first time setup process.
+
+Navigate to and open your scenario tag, which was established in the first step of this guide. For me this is `kwatzy\tutorial\tutorial.scenario`.
+Press `ctrl-f` to open the find function, type "skies", tick "blocks" under "look in" if there are no results. Here in the `Skies` block click the `+` to add a new sky entry, then browse under the "sky" parameter for `levels\multi\cyberdyne\sky\sky.scenery`.
+Press `ctrl-s` to save your scenario tag. This will cause Sapien to reload your scenario, and then you will be able to see the sky, which comes from The Pit.
+
+<img alt="baboon_sky" src="https://github.com/user-attachments/assets/03dc4a4c-e7ba-47a6-8cf0-3ee7ea792c2d" />
+
+The sky still doesn't look right - it's missing the procedural atmosphere. Go back to your scenario in Baboon, search again for "atmospheric". For this field browse to `levels\multi\cyberdyne\sky\cyberdyne.sky_atm_parameters` and then for the field "camera effects" just above that, browse for `levels\multi\cyberdyne\cyberdyne.camera_fx_settings`.
+
+Save the scenario tag and hop back in to Sapien where our level is now looking like a pretty box.
+
+<img alt="baboon_atmo" src="https://github.com/user-attachments/assets/312b3a4e-8504-436a-8a16-e339a51f9d67" />
+
+## Instance Geometry
+
+> TODO
+> Explain each instance geo is its own sealed world
+> Add blender monkey mesh as instance geo and go through fixing its open edges
+> Have the reader add a weapon to the scene and shoot the monkey while it has open edges, and then again after fixing it
+> Demonstrate instance/linked objects vs unique duplicates
+> Demonstrate mirror instance collections
+
+## Lighting
+
+> TODO
