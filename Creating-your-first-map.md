@@ -180,7 +180,7 @@ The primary shadow casting light in any level will be a single sun/moon defined 
 
 Levels are then mostly lit by lighting materials. These can be physically rendered bulbs or panels etc, or an invisible surface that only produces light but is not itself visible. Any given face on any level geometry can be set to produce light. You can tear apart Bungie maps to find many objects with lighting properties set up on them to reuse or learn from.
 
-To test this, create a new plane and place it anywhere in your level angled at something interesting. Open the Foundry panel, object tab. Assign it to your BSP, then under "Mesh Properties" add with `+` and select `Lightmap Only`. This will make the plane invisible. Add another property `Emissive`. Under the emissive settings set a color, crank the power up over 100 to make it obvious.
+To test this, create a new plane and place it anywhere in your level angled at something interesting. Open the Foundry panel, object tab. Assign it to your BSP, then under "Mesh Properties" add with `+` and select `Lightmap Only`. This will make the plane invisible, and just like the Render Only eyes, we don't care about open edges here. Add another property `Emissive`. Under the emissive settings set a color, crank the power up over 100 to make it obvious.
 
 Export your level, then bake it with H3LM and check the results. Change some values in the emissive settings and iterate!
 
