@@ -152,13 +152,21 @@ Go back into object mode and assign a new material to the monkey. In the Foundry
 
 <img alt="monkey_shader" src="https://github.com/user-attachments/assets/520b7cdb-3bf3-4a05-afe7-4a49f8ae0421" />
 
+## More Instances
 
-> TODO
-* Explain each instance geo is its own sealed world
-* Add blender monkey mesh as instance geo and go through fixing its open edges
-* Have the reader add a weapon to the scene and shoot the monkey while it has open edges, and then again after fixing it
-* Demonstrate instance/linked objects vs unique duplicates
-* Demonstrate mirror instance collections
+Now that you have some tools to create instance geometry and follow the BSP rules required for halo, you can also manage those instances in the usual ways in Blender makes available.
+
+In object mode select the monkey create a linked duplicate with `alt-d`. Move, rotate, and scale this duplicate freely. Make 10 more linked duplicates if you want and each one can have their own transform. Since they are linked instances, you can enter edit mode and modify the mesh or add to it, and all of the instances will update.
+
+You can also use `shift-d` to duplicate into a non-linked object. This is still instance geo, but if you enter edit mode and make changes, you'll see that the other monkeys do not update since this one is unique.
+
+Once you have some monkeys arranged, press `shift-a` to add a new object, then type  "instance" and click `Collection Instance > Instances` to create an instance of your instance collection itself. You can mirror this collection instance inverse scale - press `s`, `x`, `-1`. Your collection instance is now mirrored along the X axis.
+
+<img alt="monkey_instances" src="https://github.com/user-attachments/assets/5c264aad-a942-44b4-a944-8a20b31b5575" />
+
+You can design half a room using a hundred instance objects, then mirror them to the other side. Or an entire symmetrical multiplayer map.
+
+Again the best way to learn how to approach this is to dissect Bungie's work. Load your favorite map and tear it apart. You can append instance geo from Bungie levels into your levels and build an entire map out of them like forge!
 
 ## Lighting
 
