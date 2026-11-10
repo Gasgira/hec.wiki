@@ -175,3 +175,15 @@ Lighting in Halo 3(/ODST) can be best performed with the community tool Halo 3 L
 Open the tool and browse for your scenario. For a first go, set the quality to `Low`, and hit start bake. The actual speed will depend on your GPU, the level being baked, and the resources being taken up by other programs on your PC. When it is finished, the result will immediately load in Sapien.
 
 <img alt="h3lm" src="https://github.com/user-attachments/assets/20d3ddcb-7abf-48a3-bef3-0572c37d5f07" />
+
+The primary shadow casting light in any level will be a single sun/moon defined by the sky. Skies also contain many skylights to provide ambient lighting.
+
+Levels are then mostly lit by lighting materials. These can be physically rendered bulbs or panels etc, or an invisible surface that only produces light but is not itself visible. Any given face on any level geometry can be set to produce light. You can tear apart Bungie maps to find many objects with lighting properties set up on them to reuse or learn from.
+
+To test this, create a new plane and place it anywhere in your level angled at something interesting. Open the Foundry panel, object tab. Assign it to your BSP, then under "Mesh Properties" add with `+` and select `Lightmap Only`. This will make the plane invisible. Add another property `Emissive`. Under the emissive settings set a color, crank the power up over 100 to make it obvious.
+
+Export your level, then bake it with H3LM and check the results. Change some values in the emissive settings and iterate!
+
+<img alt="plane-light" src="https://github.com/user-attachments/assets/7639a608-4827-45b2-861d-507b84692f28" />
+<img alt="plane-light_sapien" src="https://github.com/user-attachments/assets/6ca66883-4d5e-4edf-a2f0-d6ded56fd533" />
+
