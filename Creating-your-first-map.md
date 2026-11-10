@@ -92,7 +92,66 @@ Save the scenario tag and hop back in to Sapien where our level is now looking l
 
 <img alt="baboon_atmo" src="https://github.com/user-attachments/assets/312b3a4e-8504-436a-8a16-e339a51f9d67" />
 
+The best way to learn to build further is to dissect Bungie scenarios. Drag and drop a `.scenario` file found in `\tags\levels\...` into foundry and choose the "Everything" preset. Learn how they approach the "sealed world" concept by stitch many objects together that ultimately align vertex to vertex. Things like hallways are made of modular pieces that snap together and stay sealed.
+
+There is some escape from having to seal every single vertex as part of a contiguous sealed world, through the use of instance geometry, which are entirely independent, unconnected objects from your BSP, such as trees.
+
 ## Instance Geometry
+
+Instances Geometry in the blam! engine are more similar to the traditional object-based workflow used by modern game engines. You can have hundreds of trees or walls or platforms or other objects that are not part of your sealed world BSP or connected together in any way. But... each instance is its own sealed world.
+
+In your level's blend file create a new "Instances" collection to organize instances separately. Create a new object to learn how they work with `add > mesh > monkey`. Unlike structure geometry, instances can be worked with on the object level. So in object mode you can move, scale, and rotate the monkey such that it's about the size of a spartan floating above the floor.
+
+While the monkey is selected, open the Foundry side panel, go to the "Object" tab, then assign assign the type to be `Instance Geometry` and change the BSP from "default" to your working `bsp01`.
+
+Export, and you'll see some errors in the log. We'll be learning how to fix these next.
+
+<img alt="monkey_import" src="https://github.com/user-attachments/assets/f9f2c38f-d05f-41c3-a4c7-a6dab07c379e" />
+
+Back in Sapien you'll find your monkey, but it's covered in error text! The Suzanne monkey mesh provided by Blender was intentionally not made as a sealed world mesh, so it will be useful to learn a few basic problems to identify and approaches to make them go away.
+
+<img alt="monkey_errors" src="https://github.com/user-attachments/assets/bafe3b0f-d545-48e3-8bf0-1cfc29d07de5" />
+
+Spawn your spartan at the location of your camera by focusing the Game Window and pressing `ctrl-q` and walk over to the monkey. You will be able to run into it and stand on it. The blam! engine has 3 mesh types per object: render (what you see), physics (what you run in to), and collision (what you shoot). The open edge errors in the monkey have resulted in invalid collision mesh. We can see the consequences of that by shooting the monkey, so we need a weapon.
+
+This is a good time to get sidetracked and add a dynamic object to the level. The following is a short video on how to add a weapon.
+
+[![Placing a BR Video](https://img.youtube.com/vi/m3eNF5BM7Tc/0.jpg)](https://www.youtube.com/watch?v=m3eNF5BM7Tc)
+
+> `Edit Types` to add a new tag, choose the weapon object class, `Add...` and browse for the Battle Rifle at `\objects\weapons\rifle\battle_rifle`. Double click `battle_rifle.weapon` to add it, then click `Done` and `OK`. The Battle Rifle is now loaded into your scenario and ready to be placed in it.
+
+> To place a weapon, use the Hierarchy View window to open `Scenario > Objects > Items > Weapons`. With `Weapons` selected there, right click the floor in your Game Window to add a new instance at that location. An empty gizmo should appear where you right clicked. Now in the Properties Palette window, the first field "type" has a dropdown that is defaulted to `NONE` - change this value to `Battle Rifle` and the weapon will appear at the gizmo. Spawn your spartan with `tab` or `ctrl-q` and you'll be able to pick it up. Attempt to shoot the monkey and see no bullet impacts!
+
+Back in Blender we can begin fixing the error geometry. Select the monkey and enter edit mode, then edge mode `2`, double tap `a` to clear all selections. We can reveal the open edges with `Select > Select All by Trait > Non Manifold`. The Blender monkey is composed of the main skull and two eyeballs - three separate mesh. For each eye there are two loops, the larger being the open edge at the back of the eyeball, and the smaller is the edge of the socket in the main skull. You can see this better with X-Ray mode enabled (`alt-z`).
+
+<img alt="non-manifold" src="https://github.com/user-attachments/assets/601fce11-c496-4c16-a0b9-e49314e2b685" />
+
+First we will fix the main skull's socket holes so that we have one sealed mesh. `alt-click` an edge of the smaller loop making up one of the sockets, then fill that loop with `alt-f`. Then, do the same for the socket loop on the other half of the skull. You can select non-manifold again to help you identify it. Don't fill the larger eye loops, just the two sockets of the main skull.
+
+<img alt="socket_fill" src="https://github.com/user-attachments/assets/6d7bde4d-d0b1-4374-8345-962f31bac64c" />
+
+The main skull is a sealed world now that the sockets are filled, but there are still the two eyeballs. They could be filled with the same approach, but there are options. As we demonstrated just before, the consequence of having open edges was that the collision mesh is not valid for shooting that geometry. For many things, like these eyeballs, that is irrelevant! To accept this, we will tell the engine that the eyeballs are visual-only.
+
+Clear your selections by double tapping `a`, then select non-manifold again to select the two eye loops, then `ctrl-L` to select all of the linked eyeball edges. Open the Foundry side panel, object tab, then click the `+` under "Mesh Properties" and choose `Render Only`.
+
+<img alt="eyes-render" src="https://github.com/user-attachments/assets/fcbab200-1bbb-49ea-8d5b-e430b206828c" />
+
+Export your scenario again and hop back in to Sapien to observe the result... While the eyes are now error-free, an error remains on the nose and we still can't shoot the monkey.
+
+<img alt="error_nose" src="https://github.com/user-attachments/assets/3583a403-0b2e-4b41-b05e-ebf34f871670" />
+
+Blender didn't reveal these open edges to us, so we will need to inspect the location where the error text is appearing. Looking at the top of the nose, you will find the two quads that make of the location of the error are oddly joined together in a concave shape. While the Blender mesh does not technically have any open edges, the mesh is being triangulated by the game engine, and the two quads in question end up sharing a triangle when that occurs. In edit mode, use face selection `3` to select the two concave quads, then right click and `Triangulate Faces`. Stick your camera inside the monkey and now the accidental open edge will be revealed to you either by the red face orientation overlay, or by selecting non manifold. Delete that no unnecessary triangle.
+
+<img src="https://github.com/user-attachments/assets/05c27b87-d78d-4636-86cd-084aa832c10f" />
+
+Export your scenario and now we can finally hit our shots on the monkey!
+
+<img alt="monkey_hit" src="https://github.com/user-attachments/assets/23606bff-d56c-4c58-92dd-469ef1f1c4ba" />
+
+Go back into object mode and assign a new material to the monkey. In the Foundry side panel, materials tab, set the "Halo Shader Path" to `levels\solo\020_base\shaders\hb_concrete_wall_neutral.shader`. Export and you'll have a basic texture applied.
+
+<img alt="monkey_shader" src="https://github.com/user-attachments/assets/520b7cdb-3bf3-4a05-afe7-4a49f8ae0421" />
+
 
 > TODO
 * Explain each instance geo is its own sealed world
