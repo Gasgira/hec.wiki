@@ -140,7 +140,7 @@ Export your scenario again and hop back in to Sapien to observe the result... Wh
 
 <img alt="error_nose" src="https://github.com/user-attachments/assets/3583a403-0b2e-4b41-b05e-ebf34f871670" />
 
-Blender didn't reveal these open edges to us, so we will need to inspect the location where the error text is appearing. Looking at the top of the nose, you will find the two quads that make of the location of the error are oddly joined together in a concave shape. While the Blender mesh does not technically have any open edges, the mesh is being triangulated by the game engine, and the two quads in question end up sharing a triangle when that occurs. In edit mode, use face selection `3` to select the two concave quads, then right click and `Triangulate Faces`. Stick your camera inside the monkey and now the accidental open edge will be revealed to you either by the red face orientation overlay, or by selecting non manifold. Delete that no unnecessary triangle.
+Blender didn't reveal these open edges to us, so we will need to inspect the location where the error text is appearing. Looking at the top of the nose, you will find the two quads that make of the location of the error are oddly joined together in a concave shape. While the Blender mesh does not technically have any open edges, the mesh is being triangulated by the game engine, and the two quads in question end up sharing a triangle when that occurs. In edit mode, use face selection `3` to select the two concave quads, then right click and `Triangulate Faces`. Stick your camera inside the monkey and now the accidental open edge will be revealed to you either by the red face orientation overlay, or by selecting non manifold. Delete that now unnecessary triangle.
 
 <img src="https://github.com/user-attachments/assets/05c27b87-d78d-4636-86cd-084aa832c10f" />
 
@@ -170,8 +170,8 @@ Again the best way to learn how to approach this is to dissect Bungie's work. Lo
 
 ## Lighting
 
-> TODO
+Lighting in Halo 3(/ODST) can be best performed with the community tool Halo 3 Lightmapper by Zoephie. This is a fast GPU alternative to the CPU lighting pipeline originally created by Bungie included with the halo editing kits. The original tool required overnight+ rendering for lighting even remotely useful enough to judge how a space is looking. The GPU lightmapper can render the same scene at good quality in less than a minute, which is amazing for iteration, and also can render at quality far higher and with less artifacts than the original. It's still static lightmaps and the resolution is still limited, and it's style-matching to the original, so it's not an enormous departure for the end player, but it is for you the creator.
 
-## Seams
+Open the tool and browse for your scenario. For a first go, set the quality to `Low`, and hit start bake. The actual speed will depend on your GPU, the level being baked, and the resources being taken up by other programs on your PC. When it is finished, the result will immediately load in Sapien.
 
-> TODO
+<img alt="h3lm" src="https://github.com/user-attachments/assets/20d3ddcb-7abf-48a3-bef3-0572c37d5f07" />
