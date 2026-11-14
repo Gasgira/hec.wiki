@@ -100,7 +100,7 @@ There is some escape from having to seal every single vertex as part of a contig
 
 Instances Geometry in the blam! engine are more similar to the traditional object-based workflow used by modern game engines. You can have hundreds of trees or walls or platforms or other objects that are not part of your sealed world BSP or connected together in any way. But... each instance is its own sealed world.
 
-In your level's blend file create a new "Instances" collection to organize instances separately. Create a new object to learn how they work with `add > mesh > monkey`. Unlike structure geometry, instances can be worked with on the object level. So in object mode you can move, scale, and rotate the monkey such that it's about the size of a spartan floating above the floor.
+In your level's blend file create a new "Instances" collection to organize instances separately from your structure. Create a new object to learn how they work with `add > mesh > monkey`. Unlike structure geometry, instances can be worked with on the object level. So in object mode you can move, scale, and rotate the monkey such that it's about the size of a spartan floating above the floor.
 
 While the monkey is selected, open the Foundry side panel, go to the "Object" tab, then assign assign the type to be `Instance Geometry` and change the BSP from "default" to your working `bsp01`.
 
@@ -154,11 +154,13 @@ Go back into object mode and assign a new material to the monkey. In the Foundry
 
 ## More Instances
 
-Now that you have some tools to create instance geometry and follow the BSP rules required for halo, you can also manage those instances in the usual ways in Blender makes available.
+Now that you have some tools to create instance geometry and follow the BSP rules required for halo, you can also manage those instances in the usual ways Blender makes available, some of which we will demonstrate now.
 
 In object mode select the monkey create a linked duplicate with `alt-d`. Move, rotate, and scale this duplicate freely. Make 10 more linked duplicates if you want and each one can have their own transform. Since they are linked instances, you can enter edit mode and modify the mesh or add to it, and all of the instances will update.
 
 You can also use `shift-d` to duplicate into a non-linked object. This is still instance geo, but if you enter edit mode and make changes, you'll see that the other monkeys do not update since this one is unique.
+
+Make sure your monkeys are in their own collection/folder, separate from your structure object, to maintain good organization.
 
 Once you have some monkeys arranged, press `shift-a` to add a new object, then type  "instance" and click `Collection Instance > Instances` to create an instance of your instance collection itself. You can mirror this collection instance inverse scale - press `s`, `x`, `-1`. Your collection instance is now mirrored along the X axis.
 
@@ -178,7 +180,7 @@ Open the tool and browse for your scenario. For a first go, set the quality to `
 
 The primary shadow casting light in any level will be a single sun/moon defined by the sky. Skies also contain many skylights to provide ambient lighting.
 
-Levels are then mostly lit by lighting materials. These can be physically rendered bulbs or panels etc, or an invisible surface that only produces light but is not itself visible. Any given face on any level geometry can be set to produce light. You can tear apart Bungie maps to find many objects with lighting properties set up on them to reuse or learn from.
+Levels are then mostly lit by lighting materials. These can be physically rendered bulbs or panels etc, or an invisible surface that only produces light but is not itself visible. For example, consider a lamp model: everything has textures and it looks like a lamp, and then on the bulb geometry, you assign an emissive property so that it produces light. Any given face on any level geometry can be set to produce light. You can tear apart Bungie maps to find many objects with lighting properties set up on them to reuse or learn from.
 
 To test this, create a new plane and place it anywhere in your level angled at something interesting. Open the Foundry panel, object tab. Assign it to your BSP, then under "Mesh Properties" add with `+` and select `Lightmap Only`. This will make the plane invisible, and just like the Render Only eyes, we don't care about open edges here. Add another property `Emissive`. Under the emissive settings set a color, crank the power up over 100 to make it obvious.
 
