@@ -35,3 +35,29 @@ Generally the sky is an addendum created to seal a relatively complex world and 
 The following video demonstrates this process on the box level in which I have removed the provided sky faces.
 
 [![Creating a simply sky](https://img.youtube.com/0tqu1U4vLaI/0.jpg)](https://youtu.be/0tqu1U4vLaI)
+
+## Multiplayer Level
+
+Next we can look at more complex level, Epitaph. Start with a new, empty Blender file. In explorer, navigate to `tags\levels\multi\salvation`, then drag and drop `salvation.scenario` on the Blender viewport and OK the Foundry import.
+
+Every disc multiplayer map and campaign level, along with the DLC maps are available for you to learn from. The file names may be different than the published names, such as the salvation level being published as epitaph.
+
+Here we can see that Epitaph is using a simple cube for its main sealed world structure, which envelopes the entire level.
+
+<img alt="e_cube" src="https://github.com/user-attachments/assets/ba88f084-0216-4de6-94b1-ff752f2c1a50" />
+
+Head inside the cube and you will find the level proper. Using the Foundry Sets tab you can manage visibility of all game object types.
+
+Here you can see all Structure BSP geometry, vs all instance geometry
+
+<img alt="e_structure" src="https://github.com/user-attachments/assets/5918cc42-3d9b-4a28-a3b9-f6c478f83b0f" />
+<img alt="e_instances" src="https://github.com/user-attachments/assets/c0151363-214d-4e72-8a55-97a25b802503" />
+
+Instance geo is highly portable as they are modular, self contained sealed world objects.
+
+The following image shows an instance geo object from Epitaph that might be useful on another map. An aside, this object was actually taken by 343 and turned into a halo infinite forge object.
+To import it into another level project we will organize this object into a new collection. With the object selected, press `M` to open the move to collection menu, then click `New Collection`. Name it "import" or some other unique name you will remember. You can then select addition instance geo objects, press `M` and select to move them inside of this "import" collection instead of creating a new one.
+
+<img alt="import_collections" src="https://github.com/user-attachments/assets/606b6be2-5fe7-43dc-84f3-e0d724b3610f" />
+
+Save this blend file somewhere. In your own level's blender scene we will import these instance geo objects. Select `File > Append` and browse to the Epitaph blend file. Double click it, then drill down to `collections` and select our `import` collection, then click `Append` to import into your level.
